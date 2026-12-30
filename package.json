@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "test": "node --test"
   },
-  "keywords": [],
+  "keywords": ["Tpin Campus Management System"],
   "author": "MD SHIMUL HOSSEN",
   "license": "ISC",
   "type": "module",
