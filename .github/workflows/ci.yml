@@ -8,6 +8,10 @@ on:
   pull_request:
     branches: [main, master, developer]
 
+permissions:
+  contents: read
+  packages: write
+
 env:
   NODE_VERSION: "20"
   REGISTRY: ghcr.io
