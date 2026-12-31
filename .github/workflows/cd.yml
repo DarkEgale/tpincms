@@ -1,0 +1,45 @@
+# @format
+
+name: CD
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main, developer]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  deploy:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to VPS via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        env:
+          IMAGE_NAME: ghcr.io/darkegale/tpincms
+          COMMIT_SHA: ${{ github.event.workflow_run.head_sha }}
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          envs: IMAGE_NAME,COMMIT_SHA
+          script: |
+            set -e
+
+            cd "${{ secrets.SERVER_APP_DIR }}"
+
+            export IMAGE_TAG="sha-${COMMIT_SHA:0:7}"
+
+            docker pull "$IMAGE_NAME:$IMAGE_TAG"
+
+            docker compose up -d --no-build
+
+            docker image prune -f
