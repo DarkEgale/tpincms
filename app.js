@@ -22,7 +22,7 @@ app.get('/',(req,res)=>{
     try {
         res.send("server is running")
     } catch (error) {
-        throw error;
+        throw error("Something is went wrong");
     }
 })
 
