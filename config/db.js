@@ -6,7 +6,7 @@ if(!uri){
 }
 const connectDB=async()=>{
     try {
-        mongoose.connect(uri,{
+       await mongoose.connect(uri,{
             maxConnecting:2,
             maxPoolSize:10,
             minPoolSize:2,
